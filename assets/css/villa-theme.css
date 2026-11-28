@@ -1,0 +1,51 @@
+:root{
+  --forest:#0b1016;
+  --forest2:#152130;
+  --cream:#f5f3ee;
+  --paper:#f5f3ee;
+  --stone:#ebe8e1;
+  --leaf:#8a6a3c;
+  --gold:#c9a66b;
+  --brass-2:#e2c899;
+  --ink:#121820;
+  --muted:#5e6874;
+  --line:rgba(11,16,22,.12);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300}
+h1,h2,h3{font-family:var(--serif);font-weight:300}
+.nav.scrolled{background:rgba(245,243,238,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#121820;border-bottom:1px solid rgba(11,16,22,.1)}
+.hero{background:#0b1016}
+.hero-bg{filter:brightness(.9)}
+.hero:after{border-radius:0;border-color:rgba(201,166,107,.22)}
+.hero h1 em{color:#e2c899;font-weight:300}
+.btn{border-radius:999px;font-weight:400;letter-spacing:.16em}
+.btn-gold{background:rgba(255,255,255,.94);color:#0b1016}
+.btn-gold:hover{background:#c9a66b;color:#0b1016}
+.btn-outline{background:rgba(11,16,22,.35);backdrop-filter:blur(10px);border-color:rgba(233,237,241,.35)}
+.btn-dark{background:#0b1016;color:#fff}
+.btn-dark:hover{background:#c9a66b;color:#0b1016}
+.intro{background:#f5f3ee}
+.intro-photo img,.pool-image img,.room-card,.gallery-item,.calendar-card,.booking-form,.contact-card,.map-frame{border-radius:22px;overflow:hidden}
+.photo-note{border-radius:16px;background:#152130;color:#e2c899;border:1px solid rgba(201,166,107,.35)}
+.pool,.booking{background:linear-gradient(160deg,#0b1016 0%,#152130 100%)}
+.pool-copy .eyebrow,.booking-copy .eyebrow{color:#c9a66b}
+.amenities,.contact-enquiry{background:#ebe8e1}
+.amenity-grid{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.7)}
+.room-card{background:#fff;box-shadow:0 20px 50px -28px rgba(11,16,22,.3);border:1px solid rgba(11,16,22,.08)}
+.booking-v2{background:#f5f3ee!important;color:#121820!important}
+.booking-intro .eyebrow,.calendar-kicker{color:#8a6a3c!important}
+.booking-intro h2 em{color:#8a6a3c!important}
+.calendar-card{border-color:rgba(11,16,22,.12)!important;box-shadow:0 24px 54px -28px rgba(11,16,22,.28)!important;background:#fff!important}
+.calendar-card:before{background:#c9a66b!important}
+.month-arrow{color:#152130!important}
+.calendar-day.selected,.calendar-day.range-start,.calendar-day.range-end{background:#0b1016!important;color:#e2c899!important}
+.calendar-day.in-range{background:#ebe8e1!important;color:#121820!important}
+.calendar-submit{background:#0b1016!important;color:#fff!important}
+.calendar-submit:hover{background:#c9a66b!important;color:#0b1016!important}
+.footer{background:#0b1016!important;border-top:1px solid rgba(233,237,241,.12)}
+.footer-tag{color:#e2c899!important}
+.wa-float{background:#0f1720!important;border:1px solid rgba(201,166,107,.6);color:#e2c899!important;box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.wa-float:hover{background:#c9a66b!important;color:#0b1016!important}
+.villa-scroll-bar{background:linear-gradient(100deg,#8a6a3c,#c9a66b,#e2c899)!important}
