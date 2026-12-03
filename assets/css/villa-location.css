@@ -1,0 +1,4 @@
+.ms-directions{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(32px,6vw,84px) max(6vw,20px);background:#f5f0e6;color:#172820;scroll-margin-top:90px}
+.ms-directions small{font:600 .78rem/1.5 Arial,sans-serif;letter-spacing:.2em;color:#45624f}.ms-directions h2{font:500 clamp(2rem,4vw,3.3rem)/1.15 Georgia,serif;margin:8px 0}.ms-directions p{font-size:1rem;color:#364739}
+.ms-directions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:28px;padding:8px 22px;background:#073b24;color:white;text-decoration:none;text-align:center}.ms-directions a:focus-visible{outline:3px solid #b68630;outline-offset:3px}
+.calendar-select input[type=number]{min-width:0;width:100%;font:inherit;color:inherit;background:transparent;border:0}

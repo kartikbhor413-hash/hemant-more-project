@@ -1,0 +1,29 @@
+#ms-featured{position:fixed;inset:0;margin:auto;width:min(92vw,1050px);max-width:calc(100% - 20px);max-height:88vh;max-height:min(90dvh,850px);padding:0;overflow:hidden;border:1px solid #c9a66b;border-radius:clamp(18px,3vw,35px);background:#f5f0e6;color:#171717;box-shadow:0 18px 65px #0005;font:400 16px/1.4 Inter,Arial,sans-serif;text-align:center}
+#ms-featured:not([open]){display:none}
+#ms-featured[open]{animation:ms-enter .45s both}
+#ms-featured::backdrop{background:rgb(9 16 12 / 65%);backdrop-filter:blur(6px);animation:ms-fade .32s both}
+#ms-featured.ms-exit,#ms-featured.ms-exit::backdrop{animation:ms-fade .22s reverse both}
+html.ms-lock,html.ms-lock body{overflow:hidden}
+.ms-inner{max-height:inherit;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:clamp(15px,2.4vw,32px) clamp(16px,3.6vw,46px) 8px;background:radial-gradient(ellipse at top,#fffaf1,transparent 75%)}
+.ms-close,.ms-dots button{cursor:pointer;touch-action:manipulation}
+.ms-close{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border:1px solid #b99764;border-radius:50%;background:#fffcf6;color:#173c29;font:30px/1 Arial}
+.ms-mark{display:block;width:auto;height:clamp(54px,8vh,88px);max-width:150px;object-fit:contain;margin:0 auto 7px}
+.ms-label,.ms-sub{margin:0;text-transform:uppercase;letter-spacing:.18em;font:600 .76rem/1.45 Inter,Arial,sans-serif}
+.ms-label:before,.ms-label:after{content:"";display:inline-block;vertical-align:middle;width:29px;height:1px;background:#9c8055;margin:0 12px}
+#ms-ft-title{margin:4px 0 7px;color:#172820;font:500 clamp(1.95rem,4.7vw,4rem)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em}
+#ms-ft-title em{color:#073b24}.ms-sub{font-size:.72rem;letter-spacing:.14em}
+.ms-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:clamp(14px,2vw,24px) 0 0;padding:2px 2px 8px}
+.ms-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow:hidden;padding-bottom:14px;text-decoration:none;color:#172820;background:#fffaf1;border:1px solid #c9a66b;border-radius:22px;box-shadow:0 4px 8px #4831141a}
+#ms-featured[open] .ms-card,#ms-featured[open] .ms-mark{animation:ms-enter .32s .06s both}
+#ms-featured[open] .ms-card:nth-child(2){animation-delay:.12s}
+.ms-image{position:relative}.ms-image img{display:block;width:100%;height:clamp(115px,24vh,235px);object-fit:cover}
+.ms-image b{position:absolute;top:12px;left:12px;border-radius:99px;border:1px solid #dbc390;background:#073b24;color:white;padding:5px 12px;font:600 .82rem/1.4 Inter,Arial,sans-serif}
+.ms-details{display:flex;align-items:center;justify-content:space-evenly;gap:6px;flex-wrap:wrap;padding:12px 6px 9px}
+.ms-details h3{font:600 clamp(1.45rem,2.35vw,2rem)/1 Georgia,serif;margin:0}.ms-details strong{font-size:1.13rem}.ms-details span{font-size:.82rem}
+.ms-explore,.ms-directions a{background:#073b24;color:white;border:1px solid #b69861;border-radius:50px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:5px 24px;align-self:center}
+.ms-card:hover .ms-explore{background:#145837}.ms-card:focus-visible,.ms-close:focus-visible,.ms-dots button:focus-visible{outline:3px solid #93641e;outline-offset:-4px}
+.ms-dots{display:none}.ms-leaf{font:27px/1.2 Georgia;color:#476e4f}.ms-leaf:before,.ms-leaf:after{content:"";display:inline-block;width:47px;height:1px;margin:0 9px;background:#ae946a;vertical-align:middle}
+@keyframes ms-enter{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ms-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:650px){#ms-featured{width:92vw;max-height:82dvh}.ms-inner{padding:14px 12px 5px}.ms-mark{height:48px}.ms-sub{max-width:33ch;margin:auto;font-size:.69rem}.ms-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;gap:12px}.ms-card{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:center}.ms-image img{height:clamp(110px,22dvh,200px)}.ms-details{padding:11px 5px}.ms-dots{display:flex;justify-content:center}.ms-dots button{width:44px;height:44px;border:0;background:none}.ms-dots button:before{content:"";display:block;width:9px;height:9px;border:1px solid #497052;border-radius:50%;margin:auto}.ms-dots [aria-pressed=true]:before{background:#073b24}.ms-leaf{display:none}}
+@media(prefers-reduced-motion:reduce){#ms-featured,#ms-featured::backdrop,#ms-featured *{animation-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important}}

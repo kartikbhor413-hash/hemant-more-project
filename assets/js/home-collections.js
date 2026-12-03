@@ -26,7 +26,7 @@
           overlay.style.display = 'block';
           document.body.style.overflow = 'hidden';
           if (currentScreen !== 'villa' || frame.dataset.villa !== String(index)) {
-            frame.removeAttribute('srcdoc'); frame.src = pages[index];
+            frame.removeAttribute('srcdoc'); frame.src = pages[index] + (location.protocol === 'file:' && pages[index].endsWith('/') ? 'index.html' : '');
             frame.dataset.villa = String(index);
           }
         } else {
@@ -37,6 +37,7 @@
           }
         }
         currentScreen = screen;
+        document.dispatchEvent(new CustomEvent('mango-screen',{detail:screen}));
       }
       function navigateTo(screen, index = 0) {
         if (screen === currentScreen && screen !== 'villa') return;
@@ -52,7 +53,7 @@
       document.getElementById('villaBack').addEventListener('click', backVilla);
       window.addEventListener('popstate', e => {
         const state = e.state;
-        if (state?.mangoScreen === 'villa') showScreen('villa', Math.max(0, Math.min(12, state.villaIndex || 0)));
+        if (state?.mangoScreen === 'villa') showScreen('villa', Math.max(0, Math.min(pages.length-1, state.villaIndex || 0)));
         else if (state?.mangoScreen === 'ultra' || location.hash === '#ultra-luxury-villas') showScreen('ultra');
         else if (state?.mangoScreen === 'luxury' || location.hash === '#luxury-villas') showScreen('luxury');
         else if (state?.mangoScreen === 'premium' || location.hash === '#premium-villas') showScreen('premium');
@@ -94,8 +95,8 @@
         const ultra = document.getElementById('ultra-luxury-villas');
         const link = document.getElementById('ultraExplore');
         const close = document.getElementById('ultraClose');
-        const ultraNames = ["APB1 Villa", "APB2 Villa", "APB3 Villa", "APB4 Villa", "APB5 Villa"];
-        const ultraPages = ["villas/villa-09.html", "villas/villa-10.html", "villas/villa-11.html", "villas/villa-12.html", "villas/villa-13.html"];
+        const ultraNames = ["APB1 Villa", "APB2 Villa", "APB3 Villa", "APB4 Villa", "APB5 Villa", "Bridge Villa", "Divian Villa"];
+        const ultraPages = ["villas/villa-09.html", "villas/villa-10.html", "villas/villa-11.html", "villas/villa-12.html", "villas/villa-13.html", "villas/bridge/", "villas/divian/"];
         names.push(...ultraNames); pages.push(...ultraPages);
         if (link) link.addEventListener('click', e => { e.preventDefault(); navigateTo('ultra') });
         close.addEventListener('click', () => { if (currentScreen === 'ultra' && history.state?.mangoScreen === 'ultra') history.back(); else navigateTo('home') });
@@ -110,7 +111,7 @@
       }
 
       // Restore a deep link without creating an unwanted extra Back entry.
-      const hashVilla = location.hash.match(/^#villa-(1[0-3]|[1-9])$/);
+      const hashVilla = location.hash.match(/^#villa-(1[0-5]|[1-9])$/);
       if (hashVilla) {
         const i = Number(hashVilla[1]) - 1;
         if (pages[i]) { history.replaceState({ mangoScreen: 'villa', villaIndex: i }, '', location.href); showScreen('villa', i) }

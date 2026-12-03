@@ -71,6 +71,7 @@ document.getElementById('sendBooking').addEventListener('click',()=>{
  const url='https://wa.me/919699486524?text='+encodeURIComponent('Villa: The Mango Stay\n'+msg);
  window.open(url,"_blank","noopener,noreferrer");
  feedback.textContent='Opening WhatsApp with your stay details. Please press Send there.';
+ const retry=document.createElement('a'); retry.href=url; retry.target='_blank'; retry.rel='noopener noreferrer'; retry.textContent='Open WhatsApp enquiry'; feedback.append(' ',retry);
 });
 
 

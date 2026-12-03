@@ -1209,7 +1209,7 @@
       color: #e7d4b1
     }
 
-    .premium-aside h1 {
+    .premium-aside .collection-title {
       font: 500 clamp(52px, 5.5vw, 94px)/.94 var(--serif);
       margin: 17px 0 25px
     }
@@ -1533,7 +1533,7 @@
         height: 340px
       }
 
-      .premium-aside h1 {
+      .premium-aside .collection-title {
         font-size: 58px
       }
 
@@ -1574,7 +1574,7 @@
         padding: 26px
       }
 
-      .premium-aside h1 {
+      .premium-aside .collection-title {
         font-size: 52px
       }
 
@@ -1779,7 +1779,7 @@
         padding: 26px 20px !important
       }
 
-      .premium-aside h1,
+      .premium-aside .collection-title,
       .premium-aside h2 {
         font-size: clamp(38px, 10vw, 56px) !important
       }
@@ -1892,7 +1892,7 @@
 
       @media(max-width:767px) {
 
-        .premium-view.is-open .premium-aside h1,
+        .premium-view.is-open .premium-aside .collection-title,
         .premium-view.is-open .premium-aside p,
         .premium-view.is-open .premium-aside .premium-eyebrow {
           animation: mangoPhoneEnter .55s cubic-bezier(.22, 1, .36, 1) both
