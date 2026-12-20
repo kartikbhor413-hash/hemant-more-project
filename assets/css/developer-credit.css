@@ -1,0 +1,24 @@
+.developer-credit {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  padding: 14px 20px 20px;
+  color: #c7c9c8;
+  text-align: center;
+  font: 400 0.85rem/1.6 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.developer-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.developer-credit a:hover,
+.developer-credit a:focus-visible {
+  color: #fff;
+}
+.developer-credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
