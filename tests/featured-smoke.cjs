@@ -12,37 +12,12 @@ try {
  await ctx.addInitScript(()=>{window.open=u=>{window.testDraft=u;return null};});
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(/Content Security Policy|Refused to/i.test(m.text())&&m.type()==='error')errors.push(m.text())});
  p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.status()+' '+r.url())});
- await p.goto(base);await p.locator('#preloader').waitFor({state:'detached'});let started=Date.now();
- await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,340);}); const y=await p.evaluate(()=>scrollY);
- const d=p.locator('#ms-featured');await d.waitFor({state:'visible',timeout:9000});assert(Date.now()-started>=4500);
- await p.waitForTimeout(520);
- if(process.env.CAPTURE){
-   fs.mkdirSync('qa',{recursive:true});
-   await p.screenshot({path:'qa/featured-mobile.png'});
-   await p.setViewportSize({width:1440,height:900});await p.waitForTimeout(250);
-   await p.screenshot({path:'qa/featured-desktop.png'});
-   assert.equal(errors.length,0,JSON.stringify(errors));console.log('PASS featured screenshots');return;
- }
- for(const w of [320,375,390,430,768,1024,1440,1920]) {
-   await p.setViewportSize({width:w,height:w<651?740:900});
-   const state=await d.evaluate(e=>{let r=e.getBoundingClientRect(),c=e.querySelector('.ms-close').getBoundingClientRect();return [r.left>=0&&r.right<=innerWidth+1,r.height<=innerHeight*.91,c.width>=44&&c.height>=44,[...e.querySelectorAll('.ms-image img')].every(i=>i.naturalWidth>0)]});assert(state.every(Boolean),'popup '+w+' '+state);
- }
- await p.setViewportSize({width:390,height:844});
- assert.equal(await d.locator('.ms-card').count(),1);
- assert.match(await d.innerText(),/6 BHK/);
- assert.equal(await d.getByRole('link',{name:'Explore Bridge Villa'}).count(),0);
- await d.getByRole('link',{name:'Explore Divian Villa'}).click();assert(p.url().includes('/divian/'));await p.goBack();assert(!(await d.isVisible()));
- // Exercise explicit dismissal paths in fresh sessions.
- for(const action of ['Escape','outside','close','cancel']){
-  await p.evaluate(()=>sessionStorage.clear());await p.goto(base);await p.locator('#preloader').waitFor({state:'detached'});
-  if(action==='cancel'){await p.evaluate(()=>window.__mangoOpenCollection('#ultra-luxury-villas'));await p.waitForTimeout(5200);assert(!await d.isVisible());continue}
-  await p.evaluate(v=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,v)},y);await d.waitFor({state:'visible',timeout:9000});
-
-  if(action==='Escape')await p.keyboard.press('Escape');else if(action==='outside')await p.mouse.click(2,2);else await d.locator('.ms-close').click();
-  await d.waitFor({state:'hidden'});assert(Math.abs(await p.evaluate(()=>scrollY)-y)<3,'scroll restored');
-  await p.reload();await p.waitForTimeout(5300);assert(!await d.isVisible());
- }
- console.log('PASS popup timer, 8 widths, controls, Divian route, scroll, session and cancellation.');
+ await p.goto(base);await p.locator('#preloader').waitFor({state:'detached'});
+ await p.waitForTimeout(6000);
+ assert.equal(await p.locator('#ms-featured').count(),0);
+ assert.equal(await p.locator('script[src*="featured.js"],link[href*="featured.css"]').count(),0);
+ assert.equal(await p.locator('dialog:modal').count(),0);
+ console.log('PASS no automatic featured popup.');
  let pages=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>https:\/\/mangostay\.in(.*?)<\/loc>/g)].map(m=>m[1]);
  for(const route of pages.filter(x=>x!=='/')){
   await p.goto(base+route); await p.evaluate(()=>document.querySelector('#sendBooking').click());assert(!await p.evaluate(()=>window.testDraft),'empty submit');
