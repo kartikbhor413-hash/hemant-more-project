@@ -27,3 +27,8 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 @keyframes ms-fade{from{opacity:0}to{opacity:1}}
 @media(max-width:650px){#ms-featured{width:92vw;max-height:82dvh}.ms-inner{padding:14px 12px 5px}.ms-mark{height:48px}.ms-sub{max-width:33ch;margin:auto;font-size:.69rem}.ms-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;gap:12px}.ms-card{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:center}.ms-image img{height:clamp(110px,22dvh,200px)}.ms-details{padding:11px 5px}.ms-dots{display:flex;justify-content:center}.ms-dots button{width:44px;height:44px;border:0;background:none}.ms-dots button:before{content:"";display:block;width:9px;height:9px;border:1px solid #497052;border-radius:50%;margin:auto}.ms-dots [aria-pressed=true]:before{background:#073b24}.ms-leaf{display:none}}
 @media(prefers-reduced-motion:reduce){#ms-featured,#ms-featured::backdrop,#ms-featured *{animation-duration:.001ms!important;animation-delay:0s!important;scroll-behavior:auto!important}}
+
+/* The featured dialog contains one property. */
+#ms-featured{width:min(92vw,540px)}
+.ms-track{display:block}
+.ms-image img{height:clamp(130px,30vh,260px)}

@@ -8,10 +8,8 @@
   }
   const dialog = document.querySelector('#ms-featured');
   if (!dialog || window.top !== window.self || !dialog.showModal) return;
-  const key = 'mango-featured-shown-v1';
+  const key = 'mango-featured-divian-shown-v2';
   const close = dialog.querySelector('.ms-close');
-  const track = dialog.querySelector('.ms-track');
-  const dots = [...dialog.querySelectorAll('.ms-dots button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let timer, previous, cancelled = false, observer;
   try { if (sessionStorage.getItem(key)) return; } catch {}
@@ -33,8 +31,6 @@
     if(e.target.closest('.ms-card')) dismiss(true);
     else if(e.target === dialog) { const b=dialog.getBoundingClientRect(); if(e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom) dismiss(); }
   });
-  dots.forEach((dot,i) => dot.addEventListener('click', () => track.scrollTo({left: i * (track.children[1].offsetLeft-track.children[0].offsetLeft),behavior:reduced.matches?'instant':'smooth'})));
-  track.addEventListener('scroll', () => dots.forEach((dot,i) => dot.setAttribute('aria-pressed',String(i===Number(track.scrollLeft>track.clientWidth/2)))),{passive:true});
   window.addEventListener('pagehide', () => {cancel();dismiss(true);restore();});
   document.addEventListener('mango-screen', e => { if(e.detail!=='home'){cancel();dismiss(true);} });
   function start() {
