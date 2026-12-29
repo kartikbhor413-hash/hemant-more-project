@@ -4997,3 +4997,70 @@
   border: 0;
   display: block;
 }
+
+/* Final mobile system: keep this block last so every section follows one layout contract. */
+@media (max-width: 767px) {
+  :root { --mobile-gutter: clamp(16px, 5vw, 24px); }
+  html { scroll-padding-top: 74px; }
+  body { min-width: 0; overflow-x: hidden; }
+  .nav { min-height: 70px; padding: 12px var(--mobile-gutter) !important; }
+  .brand-image { width: min(44vw, 178px); height: 46px; }
+  .brand-image img { object-position: left center; }
+  .menu-btn { width: 46px; height: 46px; display: grid; place-items: center; padding: 0; }
+  .nav-links { top: 70px; padding: 10px var(--mobile-gutter) 18px !important; gap: 0 !important; }
+  .nav-links a { width: 100%; padding: 15px 2px; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 12px; letter-spacing: .14em; }
+  .nav-links .nav-cta { margin-top: 10px; text-align: center; border: 1px solid currentColor; }
+  .hero { min-height: 100svh; }
+  .hero::after { inset: 8px; }
+  .hero-content { width: min(100%, 560px); padding: 112px var(--mobile-gutter) 116px !important; }
+  .hero-logo { margin-bottom: 20px; font-size: clamp(19px, 6vw, 28px); }
+  .hero h1 { max-width: 10ch; margin: 18px auto; font-size: clamp(46px, 14vw, 72px) !important; line-height: .98 !important; }
+  .hero-copy { max-width: 34ch; margin-bottom: 24px; font-size: 16px !important; line-height: 1.55; }
+  .actions { width: 100%; gap: 10px; }
+  .actions .btn { width: 100%; max-width: 340px; min-height: 50px; }
+  .section { padding: clamp(64px, 16vw, 88px) var(--mobile-gutter); }
+  .intro h2, .section-heading { font-size: clamp(38px, 11vw, 56px); }
+  .intro p, .story-copy p { font-size: 17px; line-height: 1.65; }
+  .villa-top { margin-bottom: 28px; }
+  .total-note { white-space: normal; font-size: 15px; }
+  .tier-grid { gap: 14px; }
+  .tier-card { min-height: 360px; padding: 22px; }
+  .tier-card h3 { font-size: clamp(36px, 11vw, 50px); }
+  .story { gap: 34px; }
+  .story-art { min-height: min(86vw, 360px); }
+  .premium-header { min-height: 66px; padding: 10px var(--mobile-gutter) !important; }
+  .premium-header .premium-logo { font-size: 20px; }
+  .premium-close { min-height: 44px; padding: 8px 12px; font-size: 11px; }
+  .premium-layout { display: block !important; }
+  .premium-aside { min-height: 250px; padding: 34px var(--mobile-gutter) !important; }
+  .premium-main { padding: 42px var(--mobile-gutter) 72px !important; }
+  .premium-main h2 { font-size: clamp(38px, 11vw, 54px); line-height: .98; }
+  .premium-filters { gap: 8px; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 5px; scrollbar-width: none; }
+  .premium-filter { flex: 0 0 auto; min-height: 44px; padding: 10px 14px !important; }
+  .premium-list { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .premium-villa { display: flex !important; flex-direction: column !important; min-width: 0; padding: 10px !important; gap: 0 !important; border-radius: 18px !important; }
+  .premium-photo { width: 100%; height: clamp(205px, 58vw, 300px) !important; min-height: 0 !important; border-radius: 13px; }
+  .premium-info { padding: 16px 5px 8px !important; gap: 10px !important; }
+  .premium-info h3 { font-size: clamp(27px, 8vw, 36px) !important; }
+  .premium-info p { font-size: 15px !important; line-height: 1.55 !important; }
+  .premium-amenities { display: flex; flex-wrap: wrap; gap: 7px; }
+  .premium-amenities span { font-size: 12px; }
+  .villa-action-row { display: grid !important; grid-template-columns: 1fr auto; gap: 10px !important; width: 100%; }
+  .villa-action-row .premium-view-btn { grid-column: 1 / -1; width: 100%; min-height: 48px; }
+  .villa-member-count { grid-column: 1; align-self: center; font-size: 13px; }
+  .villa-card-price { grid-column: 2; align-self: center; font-size: 20px; }
+  .villa-location-link, .villa-location-btn { width: 100%; min-height: 48px; margin-top: 10px; }
+  .premium-detail-panel { width: min(94vw, 560px); max-height: 90dvh; overflow-y: auto; border-radius: 18px; }
+  .premium-detail-img { height: min(52vw, 290px); }
+  .mango-fab-group { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .mango-wa-fab { min-height: 46px; }
+  .vv-footer-top { grid-template-columns: 1fr !important; gap: 28px !important; padding: 0 var(--mobile-gutter); }
+  .vv-footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; padding: 20px var(--mobile-gutter); line-height: 1.5; }
+}
+
+@media (max-width: 380px) {
+  .hero-content { padding-inline: 18px !important; }
+  .premium-main { padding-inline: 16px !important; }
+  .premium-villa { padding: 8px !important; }
+  .villa-card-price { font-size: 18px; }
+}
