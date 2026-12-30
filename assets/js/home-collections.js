@@ -3,7 +3,7 @@
       const pages = ["villas/villa-01.html", "villas/villa-02.html", "villas/villa-03.html", "villas/villa-04.html"];
       const view = document.getElementById('premium-villas'), trigger = document.getElementById('premiumExplore'), close = document.getElementById('premiumClose');
       const overlay = document.getElementById('villaWebsiteOverlay'), frame = document.getElementById('villaWebsiteFrame');
-      // Navigation is represented by real history entries so Android/iOS Back returns to the previous view.
+      // Collection screens stay in one document so browser Back leaves the page normally.
       let currentScreen = 'home';
       function showScreen(screen, index = 0) {
         if (screen === 'villa' && !pages[index]) screen = 'luxury';
@@ -39,15 +39,11 @@
         currentScreen = screen;
         document.dispatchEvent(new CustomEvent('mango-screen',{detail:screen}));
       }
-      function navigateTo(screen, index = 0) {
-        if (screen === currentScreen && screen !== 'villa') return;
-        history.pushState({ mangoScreen: screen, villaIndex: index }, '', screen === 'home' ? '#villas' : screen === 'premium' ? '#premium-villas' : screen === 'luxury' ? '#luxury-villas' : screen === 'ultra' ? '#ultra-luxury-villas' : '#villa-' + (index + 1));
-        showScreen(screen, index);
-      }
+      function navigateTo(screen, index = 0) { showScreen(screen, index); }
       function premiumOpen() { navigateTo('premium') }
-      function premiumClose() { if (currentScreen === 'premium' && history.state?.mangoScreen === 'premium') history.back(); else navigateTo('home') }
+      function premiumClose() { navigateTo('home') }
       function openVilla(i) { navigateTo('villa', i) }
-      function backVilla() { const i = Number(frame.dataset.villa || 0); const parent = (i === 1 || i >= 8) ? 'ultra' : (i >= 4 && i !== 5) ? 'luxury' : 'premium'; if (history.state?.mangoScreen === 'villa' && history.length > 1) { history.back(); } else { history.replaceState({ mangoScreen: parent }, '', parent === 'ultra' ? '#ultra-luxury-villas' : parent === 'luxury' ? '#luxury-villas' : '#premium-villas'); showScreen(parent); } }
+      function backVilla() { const i = Number(frame.dataset.villa || 0); const parent = (i === 1 || i >= 8) ? 'ultra' : (i >= 4 && i !== 5) ? 'luxury' : 'premium'; showScreen(parent); }
       trigger.addEventListener('click', e => { e.preventDefault(); premiumOpen() });
       close.addEventListener('click', premiumClose);
       document.getElementById('villaBack').addEventListener('click', backVilla);
@@ -72,7 +68,7 @@
         const luxuryPages = ["villas/villa-05.html", "villas/villa-06.html", "villas/villa-07.html", null];
         names.push(...luxuryNames); pages.push(...luxuryPages);
         link.addEventListener('click', function (e) { e.preventDefault(); navigateTo('luxury') });
-        close.addEventListener('click', function () { if (currentScreen === 'luxury' && history.state?.mangoScreen === 'luxury') history.back(); else navigateTo('home') });
+        close.addEventListener('click', function () { navigateTo('home') });
         luxury.querySelectorAll('.premium-filter').forEach(btn => btn.addEventListener('click', () => { luxury.querySelectorAll('.premium-filter').forEach(x => x.classList.remove('active')); btn.classList.add('active'); let n = 0; luxury.querySelectorAll('.luxury-villa').forEach(card => { const ok = btn.dataset.filter === 'all' || card.dataset.features.split(' ').includes(btn.dataset.filter); card.hidden = !ok; if (ok) n++ }); luxury.querySelector('.premium-empty').classList.toggle('show', n === 0) }));
         document.addEventListener('keydown', e => { if (e.key === 'Escape' && currentScreen === 'luxury') close.click() });
         const cards = luxury.querySelectorAll('.luxury-villa');
@@ -83,7 +79,6 @@
           const i = Number(card.dataset.index); card.querySelector('.premium-view-btn').addEventListener('click', () => openVilla(i)); card.querySelector('img').addEventListener('click', () => openVilla(i))
         });
         const back = document.getElementById('villaBack');
-        window.addEventListener('popstate', function (e) { if (e.state?.mangoScreen === 'villa' && e.state.villaIndex >= 4) showScreen('villa', e.state.villaIndex); else if (e.state?.mangoScreen === 'luxury') showScreen('luxury') });
         // Update back-button label for the active collection.
         const observer = new MutationObserver(function () { back.textContent = document.body.classList.contains('ultra-active') ? '← Back to Ultra Luxury Villas' : document.body.classList.contains('luxury-active') ? '← Back to Luxury Villas' : '← Back to Premium Villas' });
         observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -99,7 +94,7 @@
         const ultraPages = ["villas/villa-09.html", "villas/villa-10.html", "villas/villa-11.html", "villas/villa-12.html", "villas/villa-13.html", "villas/bridge/", "villas/divian/"];
         names.push(...ultraNames); pages.push(...ultraPages);
         if (link) link.addEventListener('click', e => { e.preventDefault(); navigateTo('ultra') });
-        close.addEventListener('click', () => { if (currentScreen === 'ultra' && history.state?.mangoScreen === 'ultra') history.back(); else navigateTo('home') });
+        close.addEventListener('click', () => navigateTo('home'));
         ultra.querySelectorAll('.premium-filter').forEach(btn => btn.addEventListener('click', () => {
           ultra.querySelectorAll('.premium-filter').forEach(x => x.classList.remove('active')); btn.classList.add('active'); let n = 0;
           ultra.querySelectorAll('.ultra-villa').forEach(card => { const ok = btn.dataset.filter === 'all' || card.dataset.features.split(' ').includes(btn.dataset.filter); card.hidden = !ok; if (ok) n++ });
@@ -110,17 +105,17 @@
         if (location.hash === '#ultra-luxury-villas') showScreen('ultra');
       }
 
-      // Restore a deep link without creating an unwanted extra Back entry.
+      // Clear old hash links without adding a browser history entry.
       const hashVilla = location.hash.match(/^#villa-(1[0-5]|[1-9])$/);
       if (hashVilla) {
         const i = Number(hashVilla[1]) - 1;
-        if (pages[i]) { history.replaceState({ mangoScreen: 'villa', villaIndex: i }, '', location.href); showScreen('villa', i) }
-        else { history.replaceState({ mangoScreen: 'luxury' }, '', '#luxury-villas'); showScreen('luxury') }
+        if (pages[i]) showScreen('villa', i)
+        else showScreen('luxury')
       }
-      else if (location.hash === '#ultra-luxury-villas') { history.replaceState({ mangoScreen: 'ultra' }, '', location.href); showScreen('ultra') }
-      else if (location.hash === '#luxury-villas') { history.replaceState({ mangoScreen: 'luxury' }, '', location.href); showScreen('luxury') }
-      else if (location.hash === '#premium-villas') { history.replaceState({ mangoScreen: 'premium' }, '', location.href); showScreen('premium') }
-      else { history.replaceState({ mangoScreen: 'home' }, '', location.href) }
+      else if (location.hash === '#ultra-luxury-villas') showScreen('ultra')
+      else if (location.hash === '#luxury-villas') showScreen('luxury')
+      else if (location.hash === '#premium-villas') showScreen('premium')
+      else showScreen('home')
       window.__mangoOpenVilla = openVilla;
       window.__mangoOpenCollection = (targetSel, filterName) => {
         const col = document.querySelector(targetSel);
